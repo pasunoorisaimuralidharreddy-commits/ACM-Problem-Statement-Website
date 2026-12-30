@@ -369,11 +369,16 @@ export function DemoProvider({ children }) {
         return { redirected: true }
       }
       await signOut(auth).catch(() => {})
+      console.error('Google Sign-In error:', err)
+      if (err?.message?.includes('Access denied')) {
+        addToast(err.message, 'error', 'Access Denied')
+        return { success: false, error: err.message }
+      }
       const msg =
-        err?.message?.includes('Access denied')
-          ? err.message
-          : 'Access denied. Please sign in using your official KLU college email ID.'
-      addToast(msg, 'error', 'Access Denied')
+        err?.code === 'auth/unauthorized-domain'
+          ? 'This domain is not authorized for Google Sign-In. Add it in Firebase Console → Authentication → Settings → Authorized domains.'
+          : err?.message || 'Google Sign-In failed. Please try again.'
+      addToast(msg, 'error', 'Sign-In Error')
       return { success: false, error: msg }
     } finally {
       setIsProcessing(false)
