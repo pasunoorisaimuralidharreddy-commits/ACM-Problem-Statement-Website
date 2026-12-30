@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+
+  /* Official ACM KARE Palette (ACM Process Blue + Deep Institutional Navy) */
+  --color-acm-bg: #060b14;
+  --color-acm-surface: #0b1220;
+  --color-acm-card: #10192b;
+  --color-acm-elevated: #162238;
+  --color-acm-border: #1e2d4a;
+  --color-acm-blue: #0085CA;
+  --color-acm-blue-bright: #0ea5e9;
+  --color-acm-blue-dark: #00669e;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #060b14;
+    color: #ffffff;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    background-color: #060b14;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #080e1a;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1e2d4a;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #0085CA;
+  }
+}
+
+/* Subtle dark engineering grid */
+.bg-grid-pattern {
+  background-size: 48px 48px;
+  background-image:
+    linear-gradient(to right, rgba(0, 133, 202, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 133, 202, 0.05) 1px, transparent 1px);
+}
+
+.bg-radial-acm {
+  background: radial-gradient(circle at 50% 0%, rgba(0, 133, 202, 0.16) 0%, rgba(0, 133, 202, 0.04) 42%, transparent 74%);
+}
+
+/* Smooth subtle animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out both;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@layer components {
+  .card-surface {
+    background-color: #0e1626;
+    border: 1px solid #1e2d4a;
+  }
+
+  .card-hover {
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .card-hover:hover {
+    transform: translateY(-2px);
+    border-color: rgba(0, 133, 202, 0.55);
+    box-shadow: 0 12px 30px -12px rgba(0, 133, 202, 0.25);
+  }
+
+  .input-field {
+    width: 100%;
+    background-color: #080e1a;
+    border: 1px solid #1e2d4a;
+    border-radius: 0.75rem;
+    padding: 0.7rem 0.95rem;
+    color: #ffffff;
+    font-size: 0.925rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    outline: none;
+  }
+
+  .input-field::placeholder {
+    color: #64748b;
+  }
+
+  .input-field:focus {
+    border-color: #0085CA;
+    box-shadow: 0 0 0 3px rgba(0, 133, 202, 0.18);
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background-color: #0085CA;
+    color: #ffffff;
+    font-weight: 600;
+    border-radius: 0.75rem;
+    padding: 0.65rem 1.25rem;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    box-shadow: 0 4px 16px -4px rgba(0, 133, 202, 0.45);
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background-color: #0099e6;
+    box-shadow: 0 6px 22px -4px rgba(0, 133, 202, 0.6);
+    transform: translateY(-1px);
+  }
+
+  .btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background-color: #131e33;
+    color: #ffffff;
+    font-weight: 500;
+    border-radius: 0.75rem;
+    padding: 0.65rem 1.25rem;
+    border: 1px solid #243658;
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    background-color: #1a2844;
+    border-color: #365282;
+  }
+
+  .btn-secondary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}

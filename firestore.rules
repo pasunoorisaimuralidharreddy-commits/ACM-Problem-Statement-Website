@@ -1,0 +1,88 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedEmail() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isKluStudent() {
+      return isVerifiedEmail() &&
+        request.auth.token.email.matches('.*@klu\\.ac\\.in$');
+    }
+
+    function isAdmin() {
+      return isSignedIn() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin' &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.isActive == true;
+    }
+
+    // Users collection:
+    // - Admins can read all users & manage accounts.
+    // - Students can read their own profile.
+    // - Students can create ONLY their own profile on first Google login
+    //   with role == 'student', isActive == true, and verified @klu.ac.in email.
+    // - Existing users can ONLY update their own `lastLoginAt` (cannot change role/isActive/email).
+    match /users/{uid} {
+      allow read: if isAdmin() || (isSignedIn() && request.auth.uid == uid);
+
+      allow create: if isSignedIn()
+        && request.auth.uid == uid
+        && isKluStudent()
+        && request.resource.data.role == 'student'
+        && request.resource.data.isActive == true
+        && request.resource.data.email == request.auth.token.email;
+
+      allow update: if isAdmin() || (
+        isSignedIn()
+        && request.auth.uid == uid
+        && resource.data.isActive == true
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastLoginAt'])
+      );
+
+      allow delete: if false;
+    }
+
+    // Problem Statements:
+    // - Admins can read all (enabled & disabled) and create/update/delete.
+    // - Verified KLU students can ONLY read enabled problem statements (`isPublished == true` or `isEnabled == true`).
+    // - Students can never modify problem statements or visibility (`isPublished` / `isEnabled`).
+    match /problemStatements/{problemId} {
+      allow read: if isAdmin() || (
+        isKluStudent() && (resource.data.isPublished == true || resource.data.isEnabled == true)
+      );
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Selections:
+    // - Students can read their own selection; admins can read all selections.
+    // - Students cannot write directly; selections are processed via Cloud Functions.
+    // - Active admins can manage/reset selections when needed.
+    match /selections/{uid} {
+      allow read: if isAdmin() || (isSignedIn() && request.auth.uid == uid);
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Portal settings: readable by signed-in users, writable by admins only.
+    match /settings/{docId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    // CSV import batches, audit logs, and deletion history: admin only.
+    match /csvImports/{batchId} {
+      allow read, write: if isAdmin();
+    }
+    match /auditLogs/{logId} {
+      allow read, write: if isAdmin();
+    }
+    match /deletionHistory/{historyId} {
+      allow read, write: if isAdmin();
+    }
+  }
+}

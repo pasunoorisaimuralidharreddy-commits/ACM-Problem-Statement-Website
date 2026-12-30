@@ -1,0 +1,31 @@
+# Dependencies
+node_modules
+
+# Production build
+dist
+dist-ssr
+
+# Local env files
+.env
+.env.*
+!.env.example
+.env.local
+.env.*.local
+
+# Firebase cache & service account keys
+.firebase/
+*serviceAccount*.json
+*firebase-adminsdk*.json
+*.pem
+*.key
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor & OS files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+Thumbs.db
