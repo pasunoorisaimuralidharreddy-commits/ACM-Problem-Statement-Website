@@ -7,6 +7,7 @@ import {
   AlertCircle,
   Eye,
   EyeOff,
+  ShieldCheck,
 } from 'lucide-react'
 import { useDemo } from '../context/DemoContext'
 import { InlineSpinner } from '../components/LoadingScreen'
@@ -45,15 +46,18 @@ export default function AdminLoginPage() {
     <div className="min-h-[82vh] flex items-center justify-center px-4 py-12 bg-grid-pattern relative">
       <div className="absolute inset-0 bg-radial-acm pointer-events-none" />
 
-      <div className="relative w-full max-w-md card-surface rounded-2xl p-7 sm:p-8 border-[#1e2d4a] shadow-2xl animate-fade-in-up">
-        <div className="text-center mb-6 space-y-2.5">
+      <div className="relative w-full max-w-md card-surface rounded-2xl p-7 sm:p-9 shadow-2xl animate-fade-in-up overflow-hidden">
+        <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#0085CA] via-[#38bdf8] to-[#0085CA]" />
+
+        <div className="text-center mb-7 space-y-2.5 pt-1">
           <div className="flex justify-center">
             <BrandLogo size="md" showWordmark={false} />
           </div>
-          <span className="inline-block text-[11px] font-bold uppercase tracking-widest text-[#38bdf8]">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0085CA]/12 border border-[#38bdf8]/30 text-[10px] font-bold uppercase tracking-widest text-[#38bdf8]">
+            <ShieldCheck className="w-3.5 h-3.5" />
             ACM KARE • Admin Portal
           </span>
-          <h1 className="text-2xl font-extrabold text-white">Administrator Login</h1>
+          <h1 className="font-display text-2xl font-bold text-white">Administrator Login</h1>
           <p className="text-sm text-slate-400">
             Sign in with an authorized Firebase administrator account.
           </p>
@@ -98,13 +102,14 @@ export default function AdminLoginPage() {
                 type="button"
                 onClick={() => setShowPassword((prev) => !prev)}
                 className="text-slate-500 hover:text-slate-300 absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer"
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
               >
                 {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
             </div>
           </div>
 
-          <button type="submit" disabled={isProcessing} className="btn-primary w-full py-3 text-sm mt-1">
+          <button type="submit" disabled={isProcessing} className="btn-primary w-full py-3 text-sm mt-2">
             {isProcessing ? (
               <>
                 <InlineSpinner size="sm" />
@@ -119,7 +124,7 @@ export default function AdminLoginPage() {
           </button>
         </form>
 
-        <p className="mt-6 text-center text-xs text-slate-500">
+        <p className="mt-6 pt-4 border-t border-[#1b2a47] text-center text-xs text-slate-500">
           Student participant?{' '}
           <Link to="/login" className="text-[#38bdf8] hover:text-white font-semibold underline">
             Go to Student Login (@klu.ac.in)

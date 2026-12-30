@@ -1,0 +1,50 @@
+enum UserRole {
+  STUDENT
+  ADMIN
+}
+
+enum UserStatus {
+  ACTIVE
+  DISABLED
+}
+
+type User @table(key: "uid") {
+  uid: String! @default(expr: "auth.uid")
+  name: String!
+  email: String! @unique
+  role: UserRole! @default(value: STUDENT)
+  status: UserStatus! @default(value: ACTIVE)
+  department: String
+  createdAt: Timestamp! @default(expr: "request.time")
+}
+
+type ProblemStatement @table {
+  id: UUID! @default(expr: "uuidV4()")
+  title: String! @unique
+  shortDescription: String!
+  fullDescription: String!
+  expectedSolution: String
+  technologies: [String!]!
+  maxCapacity: Int! @default(value: 2)
+  selectionCount: Int! @default(value: 0)
+  submissionUrl: String
+  published: Boolean! @default(value: false)
+  isManuallyClosed: Boolean! @default(value: false)
+  updatedAt: Timestamp! @default(expr: "request.time")
+}
+
+type Selection @table {
+  id: UUID! @default(expr: "uuidV4()")
+  student: User! @unique
+  problemStatement: ProblemStatement!
+  selectedAt: Timestamp! @default(expr: "request.time")
+}
+
+type Announcement @table {
+  id: UUID! @default(expr: "uuidV4()")
+  title: String!
+  body: String!
+  pinned: Boolean! @default(value: false)
+  createdBy: User
+  createdAt: Timestamp! @default(expr: "request.time")
+}

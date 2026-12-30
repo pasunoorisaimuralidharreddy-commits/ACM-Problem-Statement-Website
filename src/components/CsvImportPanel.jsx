@@ -168,7 +168,7 @@ export default function CsvImportPanel() {
     progress && progress.total > 0 ? Math.round((progress.processed / progress.total) * 100) : 0
 
   return (
-    <div className="card-surface rounded-2xl border-[#1e2d4a] p-6 space-y-6">
+    <div className="card-surface rounded-2xl border-[#1b2a47] p-6 space-y-6">
       {/* Success / Result Banner */}
       {importSummary && (
         <div

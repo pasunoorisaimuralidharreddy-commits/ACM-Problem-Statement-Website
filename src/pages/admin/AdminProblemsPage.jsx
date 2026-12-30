@@ -168,7 +168,7 @@ export default function AdminProblemsPage() {
           <span className="text-xs font-bold uppercase tracking-wider text-[#38bdf8]">
             ACM KARE Management
           </span>
-          <h1 className="text-lg sm:text-2xl lg:text-3xl font-extrabold text-white mt-1 whitespace-nowrap">
+          <h1 className="font-display text-xl sm:text-2xl lg:text-3xl font-bold text-white mt-1 whitespace-nowrap">
             Manage Problem Statements
           </h1>
           <p className="text-sm text-slate-400 mt-1">
@@ -230,19 +230,19 @@ export default function AdminProblemsPage() {
 
       {/* Empty state */}
       {problemStatements.length === 0 ? (
-        <div className="card-surface rounded-2xl p-12 text-center border border-zinc-800 space-y-3">
-          <FileCode2 className="w-10 h-10 text-zinc-600 mx-auto" />
-          <h2 className="text-lg font-bold text-white">No problem statements imported yet</h2>
-          <p className="text-sm text-zinc-400 max-w-md mx-auto">
+        <div className="card-surface rounded-2xl p-12 text-center border border-[#1b2a47] space-y-3">
+          <FileCode2 className="w-10 h-10 text-slate-600 mx-auto" />
+          <h2 className="font-display text-lg font-bold text-white">No problem statements imported yet</h2>
+          <p className="text-sm text-slate-400 max-w-md mx-auto">
             Use the <strong>Import Problem Statements</strong> CSV uploader above to add your challenges.
           </p>
         </div>
       ) : (
-        <div className="card-surface rounded-2xl border-[#1e2d4a] overflow-hidden">
+        <div className="card-surface rounded-2xl border-[#1b2a47] overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-[#1e2d4a] bg-[#080e1a] text-[11px] uppercase tracking-wider text-slate-400">
+                <tr className="border-b border-[#1b2a47] bg-[#050912] text-[11px] uppercase tracking-wider text-slate-400">
                   <th className="py-3.5 px-4 whitespace-nowrap">Problem Statement Title</th>
                   <th className="py-3.5 px-4 whitespace-nowrap">Max Capacity</th>
                   <th className="py-3.5 px-4 whitespace-nowrap">Selected</th>
@@ -256,7 +256,7 @@ export default function AdminProblemsPage() {
                   <th className="py-3.5 px-4 text-right whitespace-nowrap">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-800/70 text-sm">
+              <tbody className="divide-y divide-[#1b2a47]/60 text-sm">
                 {problemStatements.map((p) => {
                   const isEnabled = Boolean(p.isPublished)
                   return (

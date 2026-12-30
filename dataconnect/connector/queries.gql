@@ -1,0 +1,70 @@
+query ListPublishedProblems @auth(level: PUBLIC) {
+  problemStatements(
+    where: { published: { eq: true } }
+    orderBy: [{ title: ASC }]
+  ) {
+    id
+    title
+    shortDescription
+    fullDescription
+    expectedSolution
+    technologies
+    maxCapacity
+    selectionCount
+    submissionUrl
+    isManuallyClosed
+    updatedAt
+  }
+}
+
+query ListAllProblems @auth(expr: "auth != null && auth.token.role == 'admin'") {
+  problemStatements(orderBy: [{ updatedAt: DESC }]) {
+    id
+    title
+    shortDescription
+    fullDescription
+    expectedSolution
+    technologies
+    maxCapacity
+    selectionCount
+    submissionUrl
+    published
+    isManuallyClosed
+    updatedAt
+  }
+}
+
+query GetMyProfile @auth(level: USER) {
+  user(key: { uid_expr: "auth.uid" }) {
+    uid
+    name
+    email
+    role
+    status
+    department
+    createdAt
+  }
+}
+
+query GetMySelection @auth(level: USER) {
+  selections(where: { student: { uid: { eq_expr: "auth.uid" } } }) {
+    id
+    selectedAt
+    problemStatement {
+      id
+      title
+      shortDescription
+      submissionUrl
+    }
+  }
+}
+
+query ListAnnouncements @auth(level: PUBLIC) {
+  announcements(orderBy: [{ pinned: DESC }, { createdAt: DESC }]) {
+    id
+    title
+    body
+    pinned
+    createdAt
+  }
+}

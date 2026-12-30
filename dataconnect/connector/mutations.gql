@@ -1,0 +1,93 @@
+mutation UpsertMyProfile($name: String!, $email: String!, $department: String) @auth(level: USER) {
+  user_upsert(
+    data: {
+      uid_expr: "auth.uid"
+      name: $name
+      email: $email
+      department: $department
+    }
+  )
+}
+
+mutation CreateProblemStatement(
+  $title: String!
+  $shortDescription: String!
+  $fullDescription: String!
+  $expectedSolution: String
+  $technologies: [String!]!
+  $maxCapacity: Int
+  $submissionUrl: String
+  $published: Boolean
+) @auth(expr: "auth != null && auth.token.role == 'admin'") {
+  problemStatement_insert(
+    data: {
+      title: $title
+      shortDescription: $shortDescription
+      fullDescription: $fullDescription
+      expectedSolution: $expectedSolution
+      technologies: $technologies
+      maxCapacity: $maxCapacity
+      submissionUrl: $submissionUrl
+      published: $published
+    }
+  )
+}
+
+mutation UpdateProblemStatement(
+  $id: UUID!
+  $title: String
+  $shortDescription: String
+  $fullDescription: String
+  $expectedSolution: String
+  $technologies: [String!]
+  $maxCapacity: Int
+  $submissionUrl: String
+  $published: Boolean
+  $isManuallyClosed: Boolean
+) @auth(expr: "auth != null && auth.token.role == 'admin'") {
+  problemStatement_update(
+    id: $id
+    data: {
+      title: $title
+      shortDescription: $shortDescription
+      fullDescription: $fullDescription
+      expectedSolution: $expectedSolution
+      technologies: $technologies
+      maxCapacity: $maxCapacity
+      submissionUrl: $submissionUrl
+      published: $published
+      isManuallyClosed: $isManuallyClosed
+      updatedAt_expr: "request.time"
+    }
+  )
+}
+
+mutation DeleteProblemStatement($id: UUID!) @auth(expr: "auth != null && auth.token.role == 'admin'") {
+  problemStatement_delete(id: $id)
+}
+
+mutation SelectProblemStatement($problemId: UUID!) @auth(level: USER) @transaction {
+  query @redact {
+    problemStatement(id: $problemId) @check(expr: "this != null", message: "Problem statement not found") {
+      published @check(expr: "this == true", message: "Problem statement is not published")
+      isManuallyClosed @check(expr: "this == false", message: "Problem statement is closed")
+    }
+  }
+  selection_insert(
+    data: {
+      student: { uid_expr: "auth.uid" }
+      problemStatement: { id: $problemId }
+    }
+  )
+}
+
+mutation CreateAnnouncement($title: String!, $body: String!, $pinned: Boolean) @auth(expr: "auth != null && auth.token.role == 'admin'") {
+  announcement_insert(
+    data: {
+      title: $title
+      body: $body
+      pinned: $pinned
+      createdBy: { uid_expr: "auth.uid" }
+    }
+  )
+}
