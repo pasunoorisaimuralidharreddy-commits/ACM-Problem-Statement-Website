@@ -7,7 +7,6 @@ import {
   ShieldCheck,
   FileCode2,
   CheckCircle2,
-  ArrowRight,
 } from 'lucide-react'
 import { useDemo } from '../context/DemoContext'
 import BrandLogo from './BrandLogo'
@@ -90,13 +89,6 @@ export default function Navbar() {
               </NavLink>
             </nav>
 
-            <div className="hidden md:flex items-center gap-2.5 shrink-0">
-              <Link to="/login" className="btn-primary text-sm py-2 px-4">
-                Student Login
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-
             <button
               type="button"
               className="md:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-[#131e33] border border-[#1e2d4a] cursor-pointer"
@@ -165,14 +157,6 @@ export default function Navbar() {
                 <ShieldCheck className="w-4 h-4 text-[#38bdf8]" />
                 Admin Portal
               </NavLink>
-              <Link
-                to="/login"
-                onClick={() => setMobileOpen(false)}
-                className="btn-primary w-full text-sm py-2.5 mt-2"
-              >
-                Student Login
-                <ArrowRight className="w-4 h-4" />
-              </Link>
             </>
           )}
         </div>
