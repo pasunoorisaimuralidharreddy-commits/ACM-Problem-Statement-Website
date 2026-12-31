@@ -83,53 +83,78 @@ export function DemoProvider({ children }) {
     setToasts((prev) => prev.filter((t) => t.id !== id))
   }, [])
 
-  // 1) Listen to Firebase Authentication state & handle mobile redirect result
+  // 1) Listen to Firebase Authentication state & handle redirect fallback result
   useEffect(() => {
+    let active = true
+    let redirectSettled = false
+    let latestFbUser = undefined
+
     setPersistence(auth, browserLocalPersistence).catch(() => {})
 
     getRedirectResult(auth)
       .then(async (result) => {
-        if (!result?.user) return
+        if (!active || !result?.user) return
         try {
           const profile = await syncSignedInUser(result.user)
-          setCurrentUser(profile)
-          addToast(`Signed in as ${profile.email}`, 'success', 'Welcome to HackPortal')
+          if (active) {
+            setCurrentUser(profile)
+            addToast(`Signed in as ${profile.email}`, 'success', 'Welcome to HackPortal')
+          }
         } catch (err) {
-          await signOut(auth)
-          setCurrentUser(null)
-          addToast(
-            err.message || 'Access denied. Please sign in using your official KLU college email ID.',
-            'error',
-            'Access Denied'
-          )
+          await signOut(auth).catch(() => {})
+          if (active) {
+            setCurrentUser(null)
+            addToast(
+              err.message || 'Access denied. Please sign in using your official KLU college email ID.',
+              'error',
+              'Access Denied'
+            )
+          }
         }
       })
       .catch((err) => {
-        if (err?.code !== 'auth/popup-closed-by-user' && err?.code !== 'auth/cancelled-popup-request') {
+        if (active && err?.code !== 'auth/popup-closed-by-user' && err?.code !== 'auth/cancelled-popup-request') {
           addToast(err?.message || 'Google Sign-In failed.', 'error', 'Login Failed')
+        }
+      })
+      .finally(() => {
+        redirectSettled = true
+        if (active && latestFbUser === null) {
+          setAuthReady(true)
         }
       })
 
     const unsub = onAuthStateChanged(auth, async (fbUser) => {
+      latestFbUser = fbUser
       if (!fbUser) {
-        setCurrentUser(null)
-        setAuthReady(true)
+        if (active) {
+          setCurrentUser(null)
+          if (redirectSettled) setAuthReady(true)
+        }
         return
       }
       try {
         const profile = await syncSignedInUser(fbUser)
-        setCurrentUser(profile)
-        setFirestoreError(null)
+        if (active) {
+          setCurrentUser(profile)
+          setFirestoreError(null)
+        }
       } catch (err) {
         console.error('User sync error:', err)
-        await signOut(auth)
-        setCurrentUser(null)
-        setFirestoreError(err.message)
+        await signOut(auth).catch(() => {})
+        if (active) {
+          setCurrentUser(null)
+          setFirestoreError(err.message)
+          addToast(err?.message || 'Unable to complete sign-in.', 'error', 'Sign-In Error')
+        }
       } finally {
-        setAuthReady(true)
+        if (active) setAuthReady(true)
       }
     })
-    return () => unsub()
+    return () => {
+      active = false
+      unsub()
+    }
   }, [addToast])
 
   // 2) Real-time Firestore listeners (role-aware so students only read isPublished == true!)
@@ -326,16 +351,10 @@ export function DemoProvider({ children }) {
     )
   }, [mySelection, enrichedProblems, config.defaultSubmissionUrl])
 
-  // Student Google Sign-In (Desktop Popup + Mobile Redirect)
+  // Student Google Sign-In (Popup primary on all devices; Redirect fallback only if popup is blocked)
   const loginWithGoogle = useCallback(async () => {
     setIsProcessing(true)
     try {
-      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
-      if (isMobile) {
-        await signInWithRedirect(auth, googleProvider)
-        return { redirected: true }
-      }
-
       const cred = await signInWithPopup(auth, googleProvider)
       const fbUser = cred.user
       const email = (fbUser.email || '').toLowerCase()

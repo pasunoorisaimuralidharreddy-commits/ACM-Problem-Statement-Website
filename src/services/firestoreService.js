@@ -162,13 +162,29 @@ export function subscribeMyUserDoc(uid, onData, onError) {
 
 /**
  * Fetch or create `users/{uid}` when a user signs in via Firebase Auth.
+const pendingUserSyncs = new Map()
+
+/**
+ * Fetch or create `users/{uid}` when a user signs in via Firebase Auth.
+ * - Deduplicates concurrent calls for the same UID (e.g. onAuthStateChanged + loginWithGoogle).
  * - Never overwrites an existing administrator document or changes role.
  * - Reuses existing student profiles and updates `lastLoginAt` only.
  * - Rejects unverified or non-@klu.ac.in student accounts.
  */
-export async function syncSignedInUser(firebaseUser) {
-  if (!firebaseUser) return null
+export function syncSignedInUser(firebaseUser) {
+  if (!firebaseUser) return Promise.resolve(null)
 
+  const existingPromise = pendingUserSyncs.get(firebaseUser.uid)
+  if (existingPromise) return existingPromise
+
+  const syncPromise = _syncSignedInUserImpl(firebaseUser).finally(() => {
+    pendingUserSyncs.delete(firebaseUser.uid)
+  })
+  pendingUserSyncs.set(firebaseUser.uid, syncPromise)
+  return syncPromise
+}
+
+async function _syncSignedInUserImpl(firebaseUser) {
   const userRef = doc(db, COLLECTIONS.USERS, firebaseUser.uid)
   const snap = await getDoc(userRef)
 
@@ -209,7 +225,8 @@ export async function syncSignedInUser(firebaseUser) {
   }
 
   // 2) First-time login: only verified @klu.ac.in students can auto-create a profile
-  const email = (firebaseUser.email || '').toLowerCase()
+  const rawEmail = firebaseUser.email || ''
+  const email = rawEmail.toLowerCase()
   if (!firebaseUser.emailVerified || !isValidKluEmail(email)) {
     throw new Error('Access denied. Please sign in using your official KLU college email ID.')
   }
@@ -223,7 +240,7 @@ export async function syncSignedInUser(firebaseUser) {
 
   const newProfile = {
     name: derivedName,
-    email,
+    email: rawEmail,
     role: 'student',
     isActive: true,
     createdAt: serverTimestamp(),
