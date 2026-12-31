@@ -4,6 +4,9 @@ import { AlertTriangle, FileCode2 } from 'lucide-react'
 import { useDemo } from '../context/DemoContext'
 import ProblemCard from '../components/ProblemCard'
 import SelectionConfirmModal from '../components/SelectionConfirmModal'
+import Pagination from '../components/Pagination'
+
+const PAGE_SIZE = 9
 
 export default function ProblemsPage() {
   const {
@@ -16,6 +19,7 @@ export default function ProblemsPage() {
   const navigate = useNavigate()
 
   const [confirmProblemId, setConfirmProblemId] = useState(null)
+  const [page, setPage] = useState(1)
 
   const publishedProblems = useMemo(
     () => problemStatements.filter((p) => p.isPublished === true),
@@ -27,6 +31,7 @@ export default function ProblemsPage() {
     return <Navigate to="/my-selection" replace />
   }
 
+  const paginatedProblems = publishedProblems.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)
   const confirmProblem = publishedProblems.find((p) => p.id === confirmProblemId) || null
 
   const handleRequestSelect = (problem) => {
@@ -44,49 +49,58 @@ export default function ProblemsPage() {
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 animate-fade-in space-y-6">
-      <div>
-        <span className="text-xs font-bold uppercase tracking-wider text-[#38bdf8]">
-          ACM KARE HackPortal
-        </span>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-white mt-1">Problem Statements</h1>
-        <p className="text-sm text-slate-400 mt-1.5 max-w-2xl">
-          Choose one problem statement below. Once confirmed, your selection is permanently locked and cannot be changed without administrator approval.
-        </p>
-      </div>
-
+    <div className="space-y-7 animate-fade-in">
       {/* Notice shown when a student's previously selected problem was deleted by admin */}
       {currentUser?.selectionRemovedNotice && (
-        <div className="rounded-2xl p-4 bg-amber-950/30 border border-amber-500/40 flex items-start gap-3">
-          <AlertTriangle className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
-          <p className="text-sm text-amber-100 font-medium leading-relaxed">
+        <div className="rounded-[20px] p-4 bg-[#FFF8E6] border border-[#F2D28B] flex items-start gap-3">
+          <AlertTriangle className="w-5 h-5 text-[#D99000] shrink-0 mt-0.5" />
+          <p className="text-sm text-[#855800] font-medium leading-relaxed">
             Your previously selected problem statement has been deleted by the administrator. You can now select another available problem statement.
           </p>
         </div>
       )}
 
-      {/* Published & Enabled Problem Cards */}
-      {publishedProblems.length === 0 ? (
-        <div className="card-surface rounded-2xl p-12 text-center border border-[#1e2d4a] space-y-3">
-          <FileCode2 className="w-10 h-10 text-slate-600 mx-auto" />
-          <h2 className="text-lg font-bold text-white">No Problem Statements Available</h2>
-          <p className="text-sm text-slate-400 max-w-md mx-auto">
-            No problem statements are currently enabled by the administrator. Please check back shortly — new problem statements will appear here automatically.
+      {/* Main White Card */}
+      <div className="bg-white rounded-[30px] shadow-saas p-6 sm:p-8 space-y-6">
+        <div>
+          <h2 className="text-xl sm:text-[22px] font-semibold text-black">
+            All Problem Statements
+          </h2>
+          <p className="text-sm text-[#16C098] mt-0.5">
+            Choose one challenge — locks immediately upon confirmation
           </p>
         </div>
-      ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {publishedProblems.map((problem) => (
-            <ProblemCard
-              key={problem.id}
-              problem={problem}
-              isSelectedByMe={false}
-              hasAnySelection={false}
-              onSelectClick={handleRequestSelect}
+
+        {/* Published & Enabled Problem Cards */}
+        {publishedProblems.length === 0 ? (
+          <div className="rounded-[22px] p-12 text-center bg-[#FAFBFF] border border-[#EEEEEE] space-y-3">
+            <FileCode2 className="w-10 h-10 text-[#B5B7C0] mx-auto" />
+            <h3 className="text-lg font-semibold text-black">No Problem Statements Available</h3>
+          </div>
+        ) : (
+          <>
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+              {paginatedProblems.map((problem) => (
+                <ProblemCard
+                  key={problem.id}
+                  problem={problem}
+                  isSelectedByMe={false}
+                  hasAnySelection={false}
+                  onSelectClick={handleRequestSelect}
+                />
+              ))}
+            </div>
+
+            <Pagination
+              currentPage={page}
+              totalItems={publishedProblems.length}
+              pageSize={PAGE_SIZE}
+              onPageChange={setPage}
+              itemLabel="problem statements"
             />
-          ))}
-        </div>
-      )}
+          </>
+        )}
+      </div>
 
       {/* Confirmation Popup */}
       <SelectionConfirmModal

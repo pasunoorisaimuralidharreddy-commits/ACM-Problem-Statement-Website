@@ -13,6 +13,7 @@ import MySelectionPage from './pages/MySelectionPage'
 
 import AdminLoginPage from './pages/AdminLoginPage'
 import AdminLayout from './layouts/AdminLayout'
+import StudentLayout from './layouts/StudentLayout'
 import AdminOverviewPage from './pages/admin/AdminOverviewPage'
 import AdminProblemsPage from './pages/admin/AdminProblemsPage'
 import AdminStudentsPage from './pages/admin/AdminStudentsPage'
@@ -20,7 +21,7 @@ import AdminMonitoringPage from './pages/admin/AdminMonitoringPage'
 
 import NotFoundPage from './pages/NotFoundPage'
 
-function PublicStudentShell({ children }) {
+function PublicShell({ children }) {
   return (
     <>
       <Navbar />
@@ -32,7 +33,7 @@ function PublicStudentShell({ children }) {
 
 export default function App() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#060b14] text-white">
+    <div className="min-h-screen flex flex-col bg-[#FAFBFF] text-[#292D32]">
       <PreviewBanner />
 
       <Routes>
@@ -40,17 +41,17 @@ export default function App() {
         <Route
           path="/"
           element={
-            <PublicStudentShell>
+            <PublicShell>
               <LandingPage />
-            </PublicStudentShell>
+            </PublicShell>
           }
         />
         <Route
           path="/login"
           element={
-            <PublicStudentShell>
+            <PublicShell>
               <LoginPage />
-            </PublicStudentShell>
+            </PublicShell>
           }
         />
         {/* Legacy routes redirected cleanly (Google Sign-In only; no registration or password reset) */}
@@ -58,39 +59,27 @@ export default function App() {
         <Route path="/register" element={<Navigate to="/login" replace />} />
         <Route path="/dashboard" element={<Navigate to="/problems" replace />} />
 
-        {/* STUDENT PORTAL (Protected — 3 content pages + Logout in Navbar) */}
+        {/* STUDENT PORTAL (Protected — Sidebar Dashboard Shell with Problem Statements, My Selection, Logout) */}
         <Route
-          path="/problems"
           element={
             <ProtectedRoute role="student">
-              <PublicStudentShell>
-                <ProblemsPage />
-              </PublicStudentShell>
+              <StudentLayout />
             </ProtectedRoute>
           }
-        />
-        <Route
-          path="/my-selection"
-          element={
-            <ProtectedRoute role="student">
-              <PublicStudentShell>
-                <MySelectionPage />
-              </PublicStudentShell>
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/announcements"
-          element={<Navigate to="/problems" replace />}
-        />
+        >
+          <Route path="/problems" element={<ProblemsPage />} />
+          <Route path="/my-selection" element={<MySelectionPage />} />
+        </Route>
+
+        <Route path="/announcements" element={<Navigate to="/problems" replace />} />
 
         {/* SEPARATE ADMIN PORTAL */}
         <Route
           path="/admin/login"
           element={
-            <PublicStudentShell>
+            <PublicShell>
               <AdminLoginPage />
-            </PublicStudentShell>
+            </PublicShell>
           }
         />
         <Route
@@ -110,9 +99,9 @@ export default function App() {
         <Route
           path="*"
           element={
-            <PublicStudentShell>
+            <PublicShell>
               <NotFoundPage />
-            </PublicStudentShell>
+            </PublicShell>
           }
         />
       </Routes>

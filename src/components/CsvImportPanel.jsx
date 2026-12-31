@@ -2,21 +2,19 @@ import React, { useRef, useState } from 'react'
 import {
   UploadCloud,
   FileSpreadsheet,
-  Download,
   CheckCircle2,
   AlertCircle,
   XCircle,
   X,
-  Info,
   FolderOpen,
   Columns3,
 } from 'lucide-react'
 import { useDemo } from '../context/DemoContext'
-import { generateSampleCsv, parseAndValidateProblemCsv } from '../utils/csvParser'
+import { parseAndValidateProblemCsv } from '../utils/csvParser'
 import { InlineSpinner } from './LoadingScreen'
 
 export default function CsvImportPanel() {
-  const { config, importProblemStatementsFromCsv, addToast } = useDemo()
+  const { importProblemStatementsFromCsv, addToast } = useDemo()
 
   const fileInputRef = useRef(null)
   const [isDragging, setIsDragging] = useState(false)
@@ -35,19 +33,6 @@ export default function CsvImportPanel() {
     if (fileInputRef.current) {
       fileInputRef.current.value = ''
     }
-  }
-
-  const handleDownloadSample = () => {
-    const csvContent = generateSampleCsv()
-    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' })
-    const url = URL.createObjectURL(blob)
-    const link = document.createElement('a')
-    link.href = url
-    link.setAttribute('download', 'sample_problem_statements.csv')
-    document.body.appendChild(link)
-    link.click()
-    document.body.removeChild(link)
-    URL.revokeObjectURL(url)
   }
 
   const processFile = async (file) => {
@@ -168,29 +153,37 @@ export default function CsvImportPanel() {
     progress && progress.total > 0 ? Math.round((progress.processed / progress.total) * 100) : 0
 
   return (
-    <div className="card-surface rounded-2xl border-[#1e2d4a] p-6 space-y-6">
+    <div className="bg-white rounded-[30px] shadow-saas p-6 sm:p-8 space-y-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 className="text-lg sm:text-[20px] font-semibold text-black">
+            Import Problem Statements (CSV)
+          </h2>
+        </div>
+      </div>
+
       {/* Success / Result Banner */}
       {importSummary && (
         <div
-          className={`rounded-xl p-4 border space-y-3 animate-fade-in ${
+          className={`rounded-2xl p-4 border space-y-3 animate-fade-in ${
             importSummary.failedRows.length === 0
-              ? 'bg-emerald-500/10 border-emerald-500/35 text-emerald-200'
-              : 'bg-amber-500/10 border-amber-500/35 text-amber-200'
+              ? 'bg-[#E6FAF5] border-[#00B087]/40 text-[#00664E]'
+              : 'bg-[#FFF8E6] border-[#F2D28B] text-[#855800]'
           }`}
         >
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-start gap-3">
               <CheckCircle2
                 className={`w-5 h-5 shrink-0 mt-0.5 ${
-                  importSummary.failedRows.length === 0 ? 'text-emerald-400' : 'text-amber-400'
+                  importSummary.failedRows.length === 0 ? 'text-[#008767]' : 'text-[#D99000]'
                 }`}
               />
               <div className="space-y-1 text-sm">
-                <p className="font-bold text-white">
+                <p className="font-semibold text-black">
                   Successfully imported {importSummary.succeededCount} problem statement
                   {importSummary.succeededCount === 1 ? '' : 's'} ({importSummary.columnCount} columns preserved) from &ldquo;{importSummary.fileName}&rdquo;.
                 </p>
-                <p className="text-xs text-slate-300">
+                <p className="text-xs leading-relaxed">
                   All imported problem statements are currently <strong>Disabled</strong>. Use the Enable button in the table below when ready for students.
                   {importSummary.skippedInvalidCount > 0 &&
                     ` (${importSummary.skippedInvalidCount} empty/malformed CSV row(s) were excluded.)`}
@@ -200,7 +193,7 @@ export default function CsvImportPanel() {
             <button
               type="button"
               onClick={() => setImportSummary(null)}
-              className="text-slate-400 hover:text-white cursor-pointer"
+              className="text-[#9197B3] hover:text-black cursor-pointer"
               aria-label="Dismiss summary"
             >
               <X className="w-4 h-4" />
@@ -208,11 +201,11 @@ export default function CsvImportPanel() {
           </div>
 
           {importSummary.failedRows.length > 0 && (
-            <div className="rounded-lg bg-[#080e1a] border border-red-500/30 p-3 space-y-1.5">
-              <p className="text-xs font-semibold text-red-400">
+            <div className="rounded-xl bg-white border border-[#FFC5C5] p-3 space-y-1.5">
+              <p className="text-xs font-semibold text-[#DF0404]">
                 Failed Rows ({importSummary.failedRows.length}):
               </p>
-              <ul className="space-y-1 text-xs text-red-200 max-h-32 overflow-y-auto">
+              <ul className="space-y-1 text-xs text-[#DF0404] max-h-32 overflow-y-auto">
                 {importSummary.failedRows.map((f, idx) => (
                   <li key={`${f.rowNumber}-${idx}`}>
                     Row {f.rowNumber} ({f.title || 'Untitled'}): {f.error}
@@ -230,10 +223,10 @@ export default function CsvImportPanel() {
           onDragOver={handleDragOver}
           onDragLeave={handleDragLeave}
           onDrop={handleDrop}
-          className={`rounded-2xl border-2 border-dashed p-8 sm:p-10 text-center transition-all ${
+          className={`rounded-[22px] border-2 border-dashed p-7 sm:p-9 text-center transition-all ${
             isDragging
-              ? 'border-[#38bdf8] bg-[#0085CA]/10 shadow-lg shadow-[#0085CA]/10'
-              : 'border-[#1e2d4a] bg-[#080e1a]/70 hover:border-[#0085CA]/60'
+              ? 'border-[#5932EA] bg-[#EFEAFF]/40'
+              : 'border-[#DCE2F2] bg-[#F9FBFF] hover:border-[#5932EA]/60'
           }`}
         >
           <input
@@ -244,21 +237,18 @@ export default function CsvImportPanel() {
             className="hidden"
           />
 
-          <div className="w-12 h-12 rounded-2xl bg-[#0085CA]/15 border border-[#0085CA]/35 flex items-center justify-center mx-auto mb-4">
-            <UploadCloud className="w-6 h-6 text-[#38bdf8]" />
+          <div className="w-14 h-14 rounded-full kpi-icon-circle flex items-center justify-center mx-auto mb-4">
+            <UploadCloud className="w-6 h-6 text-[#00AC4F]" />
           </div>
 
-          <h3 className="text-base font-bold text-white">
+          <h3 className="text-base font-semibold text-black mb-5">
             Drag and drop your CSV file here
           </h3>
-          <p className="text-xs text-slate-400 mt-1 mb-5">
-            Accepts <span className="text-slate-200 font-medium">.csv</span> files with any number of columns (UTF-8, commas, quotes, and multiline fields supported)
-          </p>
 
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="btn-primary text-sm py-2.5 px-5"
+            className="btn-primary text-xs sm:text-sm py-2.5 px-5"
           >
             <FolderOpen className="w-4 h-4" />
             Browse Files
@@ -268,12 +258,12 @@ export default function CsvImportPanel() {
 
       {/* File / Header Validation Error */}
       {fileError && (
-        <div className="rounded-xl p-4 bg-red-500/10 border border-red-500/40 flex items-start justify-between gap-3 animate-fade-in">
+        <div className="rounded-2xl p-4 bg-[#FFF0F0] border border-[#FFC5C5] flex items-start justify-between gap-3 animate-fade-in">
           <div className="flex items-start gap-3">
-            <XCircle className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
+            <XCircle className="w-5 h-5 text-[#DF0404] shrink-0 mt-0.5" />
             <div className="text-sm">
-              <p className="font-bold text-red-300">CSV Validation Failed</p>
-              <p className="text-xs text-red-200 mt-1">{fileError}</p>
+              <p className="font-semibold text-[#DF0404]">CSV Validation Failed</p>
+              <p className="text-xs text-[#B80303] mt-1">{fileError}</p>
             </div>
           </div>
           <button
@@ -290,31 +280,32 @@ export default function CsvImportPanel() {
       {parseResult && parseResult.isValidFile && (
         <div className="space-y-4 animate-fade-in">
           {/* File & Count Summary Bar */}
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 rounded-xl bg-[#080e1a] border border-[#1e2d4a] p-4">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 rounded-2xl bg-[#F9FBFF] border border-[#E8ECF5] p-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#0085CA]/15 border border-[#0085CA]/30 flex items-center justify-center shrink-0">
-                <FileSpreadsheet className="w-5 h-5 text-[#38bdf8]" />
+              <div className="w-11 h-11 rounded-full kpi-icon-circle flex items-center justify-center shrink-0">
+                <FileSpreadsheet className="w-5 h-5 text-[#00AC4F]" />
               </div>
               <div>
-                <p className="text-sm font-bold text-white break-all">
+                <p className="text-sm font-semibold text-black break-all">
                   {selectedFile?.name}{' '}
-                  <span className="text-xs font-normal text-slate-400">
+                  <span className="text-xs font-normal text-[#9197B3]">
                     ({formatFileSize(selectedFile?.size)})
                   </span>
                 </p>
-                <p className="text-xs font-semibold text-[#38bdf8] mt-0.5">
-                  Total Rows Detected: {parseResult.totalCount} &nbsp;|&nbsp; Total Columns Detected: {parseResult.columnCount}
+                <p className="text-xs font-medium text-[#5932EA] mt-0.5">
+                  Total Rows Detected: {parseResult.totalCount} &nbsp;|&nbsp; Total Columns Detected:{' '}
+                  {parseResult.columnCount}
                 </p>
               </div>
             </div>
 
             <div className="flex flex-wrap items-center gap-2 text-xs">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 font-semibold">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[4px] bg-[#16C098]/25 border border-[#00B087] text-[#008767] font-medium">
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 Valid Rows: {parseResult.validRows.length}
               </span>
               {parseResult.invalidRows.length > 0 && (
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-500/15 border border-red-500/35 text-red-300 font-semibold">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[4px] bg-[#FFC5C5] border border-[#DF0404] text-[#DF0404] font-medium">
                   <AlertCircle className="w-3.5 h-3.5" />
                   Invalid / Empty: {parseResult.invalidRows.length}
                 </span>
@@ -323,16 +314,16 @@ export default function CsvImportPanel() {
           </div>
 
           {/* Detected Column Headers */}
-          <div className="rounded-xl bg-[#080e1a] border border-[#1e2d4a] p-3.5 space-y-2">
-            <div className="flex items-center gap-2 text-xs font-semibold text-slate-300">
-              <Columns3 className="w-4 h-4 text-[#38bdf8]" />
+          <div className="rounded-2xl bg-[#F9FBFF] border border-[#E8ECF5] p-4 space-y-2">
+            <div className="flex items-center gap-2 text-xs font-semibold text-[#292D32]">
+              <Columns3 className="w-4 h-4 text-[#5932EA]" />
               Detected Column Headers ({parseResult.columnCount})
             </div>
             <div className="flex flex-wrap gap-1.5">
               {parseResult.headers.map((header, idx) => (
                 <span
                   key={`${header}-${idx}`}
-                  className="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-[#10192b] text-[#38bdf8] border border-[#1e2d4a]"
+                  className="text-[11px] font-mono px-2.5 py-1 rounded-md bg-white text-[#5932EA] border border-[#E8ECF5]"
                 >
                   {header}
                 </span>
@@ -342,55 +333,63 @@ export default function CsvImportPanel() {
 
           {/* Empty Data Warning */}
           {parseResult.totalCount === 0 && (
-            <div className="rounded-xl p-4 bg-amber-500/10 border border-amber-500/35 text-xs text-amber-200 flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 text-amber-400 shrink-0" />
+            <div className="rounded-xl p-4 bg-[#FFF8E6] border border-[#F2D28B] text-xs text-[#855800] flex items-center gap-2">
+              <AlertCircle className="w-4 h-4 text-[#D99000] shrink-0" />
               The CSV file has valid headers, but contains 0 data rows.
             </div>
           )}
 
-          {/* Dynamic Preview Table (horizontal + vertical scrolling) */}
+          {/* Dynamic Preview Table */}
           {parseResult.totalCount > 0 && (
-            <div className="rounded-xl border border-[#1e2d4a] overflow-hidden bg-[#080e1a]">
-              <div className="max-h-[420px] overflow-auto">
+            <div className="rounded-2xl border border-[#EEEEEE] overflow-hidden bg-white">
+              <div className="max-h-[400px] overflow-auto">
                 <table className="w-full text-left border-collapse">
-                  <thead className="sticky top-0 z-10 bg-[#0b1220] border-b border-[#1e2d4a] text-[11px] uppercase tracking-wider text-slate-400">
+                  <thead className="sticky top-0 z-10 bg-[#F9FBFF] border-b border-[#EEEEEE] text-[12px] font-medium text-[#B5B7C0]">
                     <tr>
-                      <th className="py-3 px-4 w-14 whitespace-nowrap">#</th>
-                      <th className="py-3 px-4 min-w-[140px] whitespace-nowrap">Status</th>
+                      <th className="py-3.5 px-4 w-14 whitespace-nowrap font-medium">#</th>
+                      <th className="py-3.5 px-4 min-w-[130px] whitespace-nowrap font-medium">
+                        Status
+                      </th>
                       {parseResult.headers.map((header, idx) => (
-                        <th key={`${header}-${idx}`} className="py-3 px-4 min-w-[180px] whitespace-nowrap">
+                        <th
+                          key={`${header}-${idx}`}
+                          className="py-3.5 px-4 min-w-[180px] whitespace-nowrap font-medium"
+                        >
                           {header}
                         </th>
                       ))}
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#1e2d4a]/70 text-xs">
+                  <tbody className="divide-y divide-[#EEEEEE] text-xs">
                     {parseResult.allRows.map((row) => (
                       <tr
                         key={row.rowNumber}
                         className={
                           row.isValid
-                            ? 'hover:bg-white/[0.02] transition-colors'
-                            : 'bg-red-950/20 hover:bg-red-950/30 transition-colors'
+                            ? 'hover:bg-[#FAFBFF] transition-colors'
+                            : 'bg-[#FFF5F5] hover:bg-[#FFECEC] transition-colors'
                         }
                       >
-                        <td className="py-3 px-4 text-slate-400 font-mono align-top whitespace-nowrap">
+                        <td className="py-3 px-4 text-[#9197B3] font-mono align-top whitespace-nowrap">
                           {row.rowNumber}
                         </td>
                         <td className="py-3 px-4 align-top whitespace-nowrap">
                           {row.isValid ? (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 font-semibold">
+                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-[4px] bg-[#16C098]/25 border border-[#00B087] text-[#008767] font-medium">
                               <CheckCircle2 className="w-3 h-3" />
                               Ready
                             </span>
                           ) : (
                             <div className="space-y-1">
-                              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-red-500/15 border border-red-500/35 text-red-300 font-semibold">
+                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-[4px] bg-[#FFC5C5] border border-[#DF0404] text-[#DF0404] font-medium">
                                 <XCircle className="w-3 h-3" />
                                 Invalid
                               </span>
                               {row.errors.map((errMsg, idx) => (
-                                <p key={idx} className="text-[11px] text-red-300 whitespace-normal max-w-[200px]">
+                                <p
+                                  key={idx}
+                                  className="text-[11px] text-[#DF0404] whitespace-normal max-w-[200px]"
+                                >
                                   {errMsg}
                                 </p>
                               ))}
@@ -402,14 +401,14 @@ export default function CsvImportPanel() {
                           return (
                             <td
                               key={`${row.rowNumber}-${header}-${idx}`}
-                              className="py-3 px-4 align-top text-slate-200 max-w-[320px]"
+                              className="py-3 px-4 align-top text-[#292D32] max-w-[320px]"
                             >
                               {val !== '' ? (
                                 <p className="whitespace-pre-wrap break-words leading-relaxed line-clamp-4">
                                   {val}
                                 </p>
                               ) : (
-                                <span className="text-slate-600 italic">—</span>
+                                <span className="text-[#B5B7C0] italic">—</span>
                               )}
                             </td>
                           )
@@ -424,19 +423,19 @@ export default function CsvImportPanel() {
 
           {/* Upload Progress Bar */}
           {importing && progress && (
-            <div className="rounded-xl bg-[#080e1a] border border-[#0085CA]/40 p-4 space-y-2">
+            <div className="rounded-2xl bg-[#F9FBFF] border border-[#5932EA]/30 p-4 space-y-2">
               <div className="flex items-center justify-between text-xs">
-                <span className="font-semibold text-white flex items-center gap-2">
-                  <InlineSpinner size="sm" />
+                <span className="font-semibold text-black flex items-center gap-2">
+                  <InlineSpinner size="sm" className="text-[#5932EA]" />
                   Importing problem statements into HackPortal...
                 </span>
-                <span className="font-mono text-[#38bdf8]">
+                <span className="font-mono font-semibold text-[#5932EA]">
                   {progress.processed} / {progress.total} ({progressPercent}%)
                 </span>
               </div>
-              <div className="w-full h-2.5 rounded-full bg-[#131e33] overflow-hidden">
+              <div className="w-full h-2.5 rounded-full bg-[#E8ECF5] overflow-hidden">
                 <div
-                  className="h-full bg-[#0085CA] rounded-full transition-all duration-300"
+                  className="h-full bg-[#5932EA] rounded-full transition-all duration-300"
                   style={{ width: `${progressPercent}%` }}
                 />
               </div>
@@ -445,7 +444,7 @@ export default function CsvImportPanel() {
 
           {/* Action Buttons */}
           <div className="flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3 pt-2">
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-[#9197B3]">
               {parseResult.invalidRows.length > 0
                 ? 'Empty or malformed rows will NOT be imported.'
                 : 'All detected rows and columns are ready to import.'}

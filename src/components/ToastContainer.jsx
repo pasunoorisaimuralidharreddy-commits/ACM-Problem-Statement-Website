@@ -4,28 +4,28 @@ import { useDemo } from '../context/DemoContext'
 
 const STYLES = {
   success: {
-    border: 'border-emerald-500/40',
-    bg: 'bg-[#0e1714]/95',
+    border: 'border-[#00B087]/40',
+    iconBg: 'bg-[#16C098]/15',
     icon: CheckCircle2,
-    iconColor: 'text-emerald-400',
+    iconColor: 'text-[#008767]',
   },
   error: {
-    border: 'border-red-500/50',
-    bg: 'bg-[#1a0d0f]/95',
+    border: 'border-[#DF0404]/35',
+    iconBg: 'bg-[#FFC5C5]/60',
     icon: AlertCircle,
-    iconColor: 'text-red-400',
+    iconColor: 'text-[#DF0404]',
   },
   warning: {
-    border: 'border-amber-500/40',
-    bg: 'bg-[#19150d]/95',
+    border: 'border-[#E0A800]/40',
+    iconBg: 'bg-[#FFF3CD]',
     icon: AlertTriangle,
-    iconColor: 'text-amber-400',
+    iconColor: 'text-[#9A6700]',
   },
   info: {
-    border: 'border-zinc-600/60',
-    bg: 'bg-[#141418]/95',
+    border: 'border-[#5932EA]/25',
+    iconBg: 'bg-[#EFEAFF]',
     icon: Info,
-    iconColor: 'text-zinc-300',
+    iconColor: 'text-[#5932EA]',
   },
 }
 
@@ -44,19 +44,21 @@ export default function ToastContainer() {
           <div
             key={toast.id}
             role="status"
-            className={`pointer-events-auto animate-slide-in-right ${cfg.bg} ${cfg.border} border rounded-xl p-4 shadow-2xl backdrop-blur-md flex items-start gap-3`}
+            className={`pointer-events-auto animate-slide-in-right bg-white ${cfg.border} border rounded-2xl p-4 shadow-saas flex items-start gap-3`}
           >
-            <Icon className={`w-5 h-5 shrink-0 mt-0.5 ${cfg.iconColor}`} />
+            <div className={`w-8 h-8 rounded-xl ${cfg.iconBg} flex items-center justify-center shrink-0`}>
+              <Icon className={`w-4 h-4 ${cfg.iconColor}`} />
+            </div>
             <div className="flex-1 min-w-0">
               {toast.title && (
-                <p className="text-sm font-semibold text-white leading-tight mb-0.5">{toast.title}</p>
+                <p className="text-sm font-semibold text-black leading-tight mb-0.5">{toast.title}</p>
               )}
-              <p className="text-xs text-zinc-300 leading-relaxed">{toast.message}</p>
+              <p className="text-xs text-[#7E7E7E] leading-relaxed">{toast.message}</p>
             </div>
             <button
               type="button"
               onClick={() => removeToast(toast.id)}
-              className="text-zinc-500 hover:text-white transition-colors cursor-pointer"
+              className="text-[#B5B7C0] hover:text-black transition-colors cursor-pointer"
               aria-label="Close notification"
             >
               <X className="w-4 h-4" />

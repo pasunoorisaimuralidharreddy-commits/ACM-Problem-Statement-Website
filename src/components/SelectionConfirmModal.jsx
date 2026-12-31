@@ -12,41 +12,43 @@ export default function SelectionConfirmModal({
 
   return (
     <div
-      className="fixed inset-0 z-[95] flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm animate-fade-in"
+      className="fixed inset-0 z-[95] flex items-center justify-center p-4 bg-black/35 backdrop-blur-[2px] animate-fade-in"
       onClick={() => !isProcessing && onCancel()}
     >
       <div
-        className="w-full max-w-md card-surface rounded-2xl p-6 border border-[#0085CA]/45 shadow-2xl animate-scale-in"
+        className="w-full max-w-md bg-white rounded-[24px] p-6 sm:p-7 border border-[#EEEEEE] shadow-2xl animate-scale-in"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-xl bg-[#0085CA]/15 border border-[#0085CA]/40 flex items-center justify-center shrink-0">
-              <AlertTriangle className="w-5 h-5 text-[#38bdf8]" />
+            <div className="w-11 h-11 rounded-2xl bg-[#EFEAFF] flex items-center justify-center shrink-0">
+              <AlertTriangle className="w-5 h-5 text-[#5932EA]" />
             </div>
-            <h3 className="text-lg font-extrabold text-white">Confirm Selection?</h3>
+            <h3 className="text-lg font-semibold text-black">Confirm Selection?</h3>
           </div>
           <button
             type="button"
             disabled={isProcessing}
             onClick={onCancel}
-            className="text-slate-400 hover:text-white cursor-pointer disabled:opacity-50"
+            className="text-[#9197B3] hover:text-black cursor-pointer disabled:opacity-50"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <div className="mt-4 rounded-xl p-3.5 bg-[#080e1a] border border-[#1e2d4a] space-y-1">
-          <p className="text-xs text-slate-400">Selected problem statement:</p>
-          <p className="text-sm font-bold text-white leading-snug">{problem.title}</p>
-          <p className="text-xs text-slate-400 pt-1">
-            Available slots: <span className="text-[#38bdf8] font-semibold">{problem.availableSlots}</span> of {problem.maxCapacity}
+        <div className="mt-4 rounded-2xl p-4 bg-[#F9FBFF] border border-[#E8ECF5] space-y-1">
+          <p className="text-xs text-[#9197B3]">Selected problem statement:</p>
+          <p className="text-sm font-semibold text-black leading-snug">{problem.title}</p>
+          <p className="text-xs text-[#7E7E7E] pt-1">
+            Available slots:{' '}
+            <span className="text-[#008767] font-semibold">{problem.availableSlots}</span> of{' '}
+            {problem.maxCapacity}
           </p>
         </div>
 
-        <p className="mt-4 text-sm text-slate-300 leading-relaxed">
+        <p className="mt-4 text-sm text-[#666C7E] leading-relaxed">
           Are you sure you really want to select this problem statement?{' '}
-          <strong className="text-[#38bdf8]">
+          <strong className="text-[#5932EA] font-semibold">
             You cannot select another problem statement after confirming.
           </strong>
         </p>
@@ -64,7 +66,7 @@ export default function SelectionConfirmModal({
             type="button"
             disabled={isProcessing}
             onClick={onConfirm}
-            className="btn-primary text-sm py-2.5 px-5 min-w-[160px]"
+            className="btn-primary text-sm py-2.5 px-5 min-w-[165px]"
           >
             {isProcessing ? (
               <>

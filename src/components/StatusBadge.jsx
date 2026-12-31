@@ -1,73 +1,47 @@
 import React from 'react'
 
+/**
+ * Reference-styled outlined soft-tinted status pills matching "Active" / "Inactive"
+ * in the reference dashboard (`#16C098/38` + `#00B087` border, `#FFC5C5` + `#DF0404` border).
+ */
 const BADGE_MAP = {
-  Available: {
-    classes: 'bg-emerald-500/12 text-emerald-300 border-emerald-500/30',
-    dot: 'bg-emerald-400',
-  },
-  'Closing Soon': {
-    classes: 'bg-amber-500/15 text-amber-300 border-amber-500/35',
-    dot: 'bg-amber-400 animate-pulse',
-  },
-  Closed: {
-    classes: 'bg-red-500/15 text-red-300 border-red-500/35',
-    dot: 'bg-red-400',
-  },
-  Enabled: {
-    classes: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40',
-    dot: 'bg-emerald-400',
-  },
-  Disabled: {
-    classes: 'bg-red-500/12 text-red-300 border-red-500/35',
-    dot: 'bg-red-400',
-  },
-  Unpublished: {
-    classes: 'bg-zinc-700/40 text-zinc-300 border-zinc-600/50',
-    dot: 'bg-zinc-400',
-  },
-  Confirmed: {
-    classes: 'bg-emerald-500/12 text-emerald-300 border-emerald-500/30',
-    dot: 'bg-emerald-400',
-  },
-  Selected: {
-    classes: 'bg-emerald-500/12 text-emerald-300 border-emerald-500/30',
-    dot: 'bg-emerald-400',
-  },
-  'Not Selected': {
-    classes: 'bg-zinc-700/40 text-zinc-300 border-zinc-600/50',
-    dot: 'bg-zinc-400',
-  },
-  'Pending Selection': {
-    classes: 'bg-amber-500/15 text-amber-300 border-amber-500/35',
-    dot: 'bg-amber-400',
-  },
-  'Forming Team': {
-    classes: 'bg-sky-500/12 text-sky-300 border-sky-500/30',
-    dot: 'bg-sky-400',
-  },
-  urgent: {
-    classes: 'bg-red-600/20 text-red-300 border-red-500/40',
-    dot: 'bg-red-400 animate-pulse',
-  },
-  high: {
-    classes: 'bg-amber-500/15 text-amber-300 border-amber-500/35',
-    dot: 'bg-amber-400',
-  },
-  normal: {
-    classes: 'bg-zinc-700/40 text-zinc-300 border-zinc-600/50',
-    dot: 'bg-zinc-400',
-  },
+  Available: 'bg-[#16C098]/28 text-[#008767] border-[#00B087]',
+  Enabled: 'bg-[#16C098]/28 text-[#008767] border-[#00B087]',
+  Confirmed: 'bg-[#16C098]/28 text-[#008767] border-[#00B087]',
+  Selected: 'bg-[#16C098]/28 text-[#008767] border-[#00B087]',
+  Active: 'bg-[#16C098]/28 text-[#008767] border-[#00B087]',
+
+  Closed: 'bg-[#FFC5C5] text-[#DF0404] border-[#DF0404]',
+  Disabled: 'bg-[#FFC5C5] text-[#DF0404] border-[#DF0404]',
+  Inactive: 'bg-[#FFC5C5] text-[#DF0404] border-[#DF0404]',
+  'Not Selected': 'bg-[#FFC5C5] text-[#DF0404] border-[#DF0404]',
+  urgent: 'bg-[#FFC5C5] text-[#DF0404] border-[#DF0404]',
+
+  'Closing Soon': 'bg-[#FFF3CD] text-[#9A6700] border-[#E0A800]',
+  'Pending Selection': 'bg-[#FFF3CD] text-[#9A6700] border-[#E0A800]',
+  high: 'bg-[#FFF3CD] text-[#9A6700] border-[#E0A800]',
+
+  'Forming Team': 'bg-[#EFEAFF] text-[#5932EA] border-[#5932EA]/60',
+  Unpublished: 'bg-[#F5F5F5] text-[#404B52] border-[#D5D9E4]',
+  normal: 'bg-[#F5F5F5] text-[#404B52] border-[#D5D9E4]',
 }
 
 export default function StatusBadge({ status, label, className = '' }) {
-  const cfg = BADGE_MAP[status] || BADGE_MAP.normal
-  const text = label || (status === 'urgent' ? 'Urgent' : status === 'high' ? 'Important' : status === 'normal' ? 'Update' : status)
+  const classes = BADGE_MAP[status] || BADGE_MAP.normal
+  const text =
+    label ||
+    (status === 'urgent'
+      ? 'Urgent'
+      : status === 'high'
+      ? 'Important'
+      : status === 'normal'
+      ? 'Update'
+      : status)
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold border whitespace-nowrap ${cfg.classes} ${className}`}
+      className={`inline-flex items-center justify-center min-w-[82px] px-3 py-1 rounded-[4px] text-xs font-medium border whitespace-nowrap ${classes} ${className}`}
     >
-      <span className={`w-1.5 h-1.5 rounded-full ${cfg.dot}`} />
       {text}
     </span>
   )

@@ -14,43 +14,43 @@ export default function ConfirmModal({
   if (!open) return null
 
   return (
-    <div className="fixed inset-0 z-[90] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
-      <div className="w-full max-w-md card-surface rounded-2xl p-6 shadow-2xl border border-zinc-800 animate-scale-in">
+    <div className="fixed inset-0 z-[90] flex items-center justify-center p-4 bg-black/35 backdrop-blur-[2px] animate-fade-in">
+      <div className="w-full max-w-md bg-white rounded-[24px] p-6 shadow-2xl border border-[#EEEEEE] animate-scale-in">
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
             <div
-              className={`w-10 h-10 rounded-xl flex items-center justify-center border ${
+              className={`w-11 h-11 rounded-2xl flex items-center justify-center border shrink-0 ${
                 variant === 'danger'
-                  ? 'bg-red-600/15 border-red-500/35 text-red-400'
-                  : 'bg-amber-500/15 border-amber-500/35 text-amber-400'
+                  ? 'bg-[#FFC5C5]/60 border-[#DF0404]/30 text-[#DF0404]'
+                  : 'bg-[#FFF3CD] border-[#E0A800]/40 text-[#9A6700]'
               }`}
             >
               <AlertTriangle className="w-5 h-5" />
             </div>
-            <h3 className="text-lg font-bold text-white">{title}</h3>
+            <h3 className="text-lg font-semibold text-black">{title}</h3>
           </div>
           <button
             type="button"
             onClick={onCancel}
-            className="text-zinc-500 hover:text-white transition-colors cursor-pointer"
+            className="text-[#9197B3] hover:text-black transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <p className="mt-4 text-sm text-zinc-300 leading-relaxed">{message}</p>
+        <p className="mt-4 text-sm text-[#666C7E] leading-relaxed">{message}</p>
 
         <div className="mt-6 flex items-center justify-end gap-3">
-          <button type="button" onClick={onCancel} className="btn-secondary text-sm py-2 px-4">
+          <button type="button" onClick={onCancel} className="btn-secondary text-sm py-2.5 px-4">
             {cancelLabel}
           </button>
           <button
             type="button"
             onClick={onConfirm}
-            className={`text-sm py-2 px-4 rounded-xl font-semibold transition-all cursor-pointer ${
+            className={`text-sm py-2.5 px-5 rounded-[10px] font-medium transition-all cursor-pointer ${
               variant === 'danger'
-                ? 'bg-red-600 hover:bg-red-500 text-white border border-red-400/30'
-                : 'bg-amber-500 hover:bg-amber-400 text-black'
+                ? 'bg-[#DF0404] hover:bg-[#B80303] text-white'
+                : 'bg-[#5932EA] hover:bg-[#4925D4] text-white'
             }`}
           >
             {confirmLabel}
