@@ -24,20 +24,20 @@ export default function Navbar() {
   }
 
   const navLinkClass = ({ isActive }) =>
-    `inline-flex items-center gap-2 text-sm font-medium transition-all px-3.5 py-2 rounded-xl border ${
+    `inline-flex items-center gap-1.5 text-sm font-medium transition-colors px-3 py-2 rounded-lg border ${
       isActive
-        ? 'text-white bg-[#0085CA]/18 border-[#38bdf8]/40 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
-        : 'text-slate-300 hover:text-white hover:bg-white/[0.04] border-transparent'
+        ? 'text-white bg-[#0085CA]/15 border-[#0085CA]/45'
+        : 'text-slate-300 hover:text-white hover:bg-white/5 border-transparent'
     }`
 
   const isStudent = currentUser?.role === 'student'
 
   return (
-    <header className="sticky top-0 z-50 bg-[#04070e]/85 backdrop-blur-xl border-b border-[#1b2a47]/80">
+    <header className="sticky top-0 z-50 bg-[#060b14]/90 backdrop-blur-xl border-b border-[#1e2d4a]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         <Link
           to={isStudent ? '/problems' : '/'}
-          className="shrink-0 focus:outline-none"
+          className="shrink-0"
           onClick={() => setMobileOpen(false)}
         >
           <BrandLogo size="md" subtitle="ACM KARE Student Chapter" />
@@ -46,7 +46,7 @@ export default function Navbar() {
         {/* STUDENT NAVIGATION — ONLY: Problem Statements, My Selection, Logout */}
         {isStudent ? (
           <>
-            <nav className="hidden md:flex items-center gap-1.5">
+            <nav className="hidden md:flex items-center gap-2">
               <NavLink to="/problems" className={navLinkClass}>
                 <FileCode2 className="w-4 h-4 text-[#38bdf8]" />
                 Problem Statements
@@ -55,23 +55,22 @@ export default function Navbar() {
                 <CheckCircle2 className={`w-4 h-4 ${mySelection ? 'text-emerald-400' : 'text-slate-500'}`} />
                 My Selection
                 {mySelection && (
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]" aria-hidden="true" />
+                  <span className="w-2 h-2 rounded-full bg-emerald-400" aria-hidden="true" />
                 )}
               </NavLink>
-              <div className="w-px h-5 bg-[#1b2a47] mx-1.5" aria-hidden="true" />
               <button
                 type="button"
                 onClick={handleLogout}
-                className="btn-secondary text-sm py-2 px-3.5"
+                className="ml-2 btn-secondary text-sm py-2 px-3.5"
               >
-                <LogOut className="w-4 h-4 text-slate-400" />
+                <LogOut className="w-4 h-4" />
                 Logout
               </button>
             </nav>
 
             <button
               type="button"
-              className="md:hidden p-2 rounded-xl text-slate-300 hover:text-white hover:bg-[#121d33] border border-[#1b2a47] cursor-pointer"
+              className="md:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-[#131e33] border border-[#1e2d4a] cursor-pointer"
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label="Toggle student menu"
             >
@@ -81,7 +80,7 @@ export default function Navbar() {
         ) : (
           /* PUBLIC NAVIGATION */
           <>
-            <nav className="hidden md:flex items-center gap-1.5">
+            <nav className="hidden md:flex items-center gap-2">
               <NavLink to="/" end className={navLinkClass}>
                 Home
               </NavLink>
@@ -100,7 +99,7 @@ export default function Navbar() {
 
             <button
               type="button"
-              className="md:hidden p-2 rounded-xl text-slate-300 hover:text-white hover:bg-[#121d33] border border-[#1b2a47] cursor-pointer"
+              className="md:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-[#131e33] border border-[#1e2d4a] cursor-pointer"
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label="Toggle menu"
             >
@@ -112,7 +111,7 @@ export default function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="md:hidden border-t border-[#1b2a47] bg-[#060b14]/95 backdrop-blur-xl px-4 py-4 space-y-2 animate-fade-in">
+        <div className="md:hidden border-t border-[#1e2d4a] bg-[#0b1220] px-4 py-4 space-y-2 animate-fade-in">
           {isStudent ? (
             <>
               <NavLink
@@ -120,9 +119,7 @@ export default function Navbar() {
                 onClick={() => setMobileOpen(false)}
                 className={({ isActive }) =>
                   `flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-medium ${
-                    isActive
-                      ? 'bg-[#0085CA]/18 text-white border border-[#38bdf8]/40'
-                      : 'text-slate-300 hover:bg-[#121d33]'
+                    isActive ? 'bg-[#0085CA]/15 text-white border border-[#0085CA]/40' : 'text-slate-300 hover:bg-[#131e33]'
                   }`
                 }
               >
@@ -134,9 +131,7 @@ export default function Navbar() {
                 onClick={() => setMobileOpen(false)}
                 className={({ isActive }) =>
                   `flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-medium ${
-                    isActive
-                      ? 'bg-[#0085CA]/18 text-white border border-[#38bdf8]/40'
-                      : 'text-slate-300 hover:bg-[#121d33]'
+                    isActive ? 'bg-[#0085CA]/15 text-white border border-[#0085CA]/40' : 'text-slate-300 hover:bg-[#131e33]'
                   }`
                 }
               >
@@ -158,14 +153,14 @@ export default function Navbar() {
                 to="/"
                 end
                 onClick={() => setMobileOpen(false)}
-                className="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-[#121d33]"
+                className="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-[#131e33]"
               >
                 Home
               </NavLink>
               <NavLink
                 to="/admin/login"
                 onClick={() => setMobileOpen(false)}
-                className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-[#121d33]"
+                className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-[#131e33]"
               >
                 <ShieldCheck className="w-4 h-4 text-[#38bdf8]" />
                 Admin Portal

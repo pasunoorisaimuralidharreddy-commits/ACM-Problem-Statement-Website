@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { AlertCircle, ShieldCheck } from 'lucide-react'
+import { AlertCircle } from 'lucide-react'
 import { useDemo } from '../context/DemoContext'
 import { InlineSpinner } from '../components/LoadingScreen'
 import BrandLogo from '../components/BrandLogo'
@@ -58,21 +58,18 @@ export default function LoginPage() {
     <div className="min-h-[82vh] flex items-center justify-center px-4 py-12 bg-grid-pattern relative">
       <div className="absolute inset-0 bg-radial-acm pointer-events-none" />
 
-      <div className="relative w-full max-w-md card-surface rounded-2xl p-7 sm:p-9 shadow-2xl animate-fade-in-up overflow-hidden">
-        <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#0085CA] via-[#38bdf8] to-[#0085CA]" />
-
-        <div className="text-center mb-8 space-y-3 pt-1">
+      <div className="relative w-full max-w-md card-surface rounded-2xl p-7 sm:p-9 shadow-2xl animate-fade-in-up">
+        <div className="text-center mb-8 space-y-3">
           <div className="flex justify-center">
             <BrandLogo size="lg" showWordmark={false} />
           </div>
 
           <div>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0085CA]/12 border border-[#38bdf8]/30 text-[10px] font-bold uppercase tracking-widest text-[#38bdf8]">
-              <ShieldCheck className="w-3.5 h-3.5" />
-              Student Access
-            </span>
-            <h1 className="font-display text-2xl sm:text-3xl font-bold text-white mt-3">
-              Hack<span className="text-[#38bdf8]">Portal</span>
+            <p className="text-[11px] font-bold uppercase tracking-widest text-[#38bdf8]">
+              ACM KARE Student Chapter
+            </p>
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-white mt-1">
+              Hack<span className="text-[#0085CA]">Portal</span>
             </h1>
             <p className="text-xs text-slate-400 mt-1">
               Choose a Problem. Build a Solution.
@@ -92,7 +89,7 @@ export default function LoginPage() {
             type="button"
             disabled={isProcessing}
             onClick={handleGoogleLogin}
-            className="w-full flex items-center justify-center gap-3 py-3.5 px-5 rounded-xl bg-white hover:bg-slate-100 text-slate-900 font-semibold text-sm shadow-lg shadow-black/30 hover:-translate-y-0.5 transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:translate-y-0"
+            className="w-full flex items-center justify-center gap-3 py-3.5 px-5 rounded-xl bg-white hover:bg-slate-100 text-slate-900 font-semibold text-sm shadow-lg transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
           >
             {isProcessing ? (
               <>
@@ -109,11 +106,11 @@ export default function LoginPage() {
 
           <p className="text-center text-xs text-slate-400 leading-relaxed pt-1">
             Only official KLU college email accounts ending in{' '}
-            <strong className="text-white font-mono">@klu.ac.in</strong> are permitted.
+            <strong className="text-white">@klu.ac.in</strong> are permitted.
           </p>
         </div>
 
-        <div className="mt-7 pt-4 border-t border-[#1b2a47] text-center">
+        <div className="mt-7 pt-4 border-t border-[#1e2d4a] text-center">
           <p className="text-[11px] text-slate-500">
             Kalasalingam Academy of Research and Education
           </p>

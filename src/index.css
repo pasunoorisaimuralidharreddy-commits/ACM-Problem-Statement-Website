@@ -2,48 +2,42 @@
 
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
 
-  /* Official ACM KARE Palette — Obsidian Telemetry & ACM Cobalt */
-  --color-acm-bg: #04070e;
-  --color-acm-surface: #09101d;
-  --color-acm-card: #0c1424;
-  --color-acm-elevated: #121d33;
-  --color-acm-border: #1b2a47;
+  /* Official ACM KARE Palette (ACM Process Blue + Deep Institutional Navy) */
+  --color-acm-bg: #060b14;
+  --color-acm-surface: #0b1220;
+  --color-acm-card: #10192b;
+  --color-acm-elevated: #162238;
+  --color-acm-border: #1e2d4a;
   --color-acm-blue: #0085CA;
-  --color-acm-blue-bright: #38bdf8;
+  --color-acm-blue-bright: #0ea5e9;
   --color-acm-blue-dark: #00669e;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #04070e;
-    color: #f1f5f9;
+    background-color: #060b14;
+    color: #ffffff;
     font-family: var(--font-sans);
   }
 
   body {
-    background-color: #04070e;
+    background-color: #060b14;
     min-height: 100vh;
     overflow-x: hidden;
   }
 
-  h1, h2, .font-display {
-    font-family: var(--font-display);
-    letter-spacing: -0.02em;
-  }
-
   ::-webkit-scrollbar {
-    width: 7px;
-    height: 7px;
+    width: 8px;
+    height: 8px;
   }
   ::-webkit-scrollbar-track {
-    background: #060b14;
+    background: #080e1a;
   }
   ::-webkit-scrollbar-thumb {
-    background: #1b2a47;
+    background: #1e2d4a;
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
@@ -51,21 +45,19 @@
   }
 }
 
-/* Precision engineering grid + subtle ambient mesh */
+/* Subtle dark engineering grid */
 .bg-grid-pattern {
-  background-size: 44px 44px;
+  background-size: 48px 48px;
   background-image:
-    linear-gradient(to right, rgba(56, 189, 248, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(0, 133, 202, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 133, 202, 0.05) 1px, transparent 1px);
 }
 
 .bg-radial-acm {
-  background:
-    radial-gradient(ellipse 75% 55% at 50% -10%, rgba(0, 133, 202, 0.22) 0%, rgba(14, 165, 233, 0.06) 45%, transparent 75%),
-    radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.08) 0%, transparent 40%);
+  background: radial-gradient(circle at 50% 0%, rgba(0, 133, 202, 0.16) 0%, rgba(0, 133, 202, 0.04) 42%, transparent 74%);
 }
 
-/* Smooth motion primitives */
+/* Smooth subtle animations */
 @keyframes fadeInUp {
   from {
     opacity: 0;
@@ -85,7 +77,7 @@
 @keyframes scaleIn {
   from {
     opacity: 0;
-    transform: scale(0.965);
+    transform: scale(0.97);
   }
   to {
     opacity: 1;
@@ -109,7 +101,7 @@
 }
 
 .animate-fade-in {
-  animation: fadeIn 0.28s ease-out both;
+  animation: fadeIn 0.3s ease-out both;
 }
 
 .animate-scale-in {
@@ -122,35 +114,29 @@
 
 @layer components {
   .card-surface {
-    background: linear-gradient(180deg, rgba(14, 22, 38, 0.92) 0%, rgba(9, 15, 28, 0.96) 100%);
-    border: 1px solid rgba(30, 45, 74, 0.9);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.04),
-      0 10px 30px -15px rgba(0, 0, 0, 0.6);
-    backdrop-filter: blur(12px);
+    background-color: #0e1626;
+    border: 1px solid #1e2d4a;
   }
 
   .card-hover {
-    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
   }
 
   .card-hover:hover {
-    transform: translateY(-3px);
-    border-color: rgba(56, 189, 248, 0.45);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.08),
-      0 18px 36px -14px rgba(0, 133, 202, 0.28);
+    transform: translateY(-2px);
+    border-color: rgba(0, 133, 202, 0.55);
+    box-shadow: 0 12px 30px -12px rgba(0, 133, 202, 0.25);
   }
 
   .input-field {
     width: 100%;
-    background-color: #060b14;
-    border: 1px solid #1b2a47;
+    background-color: #080e1a;
+    border: 1px solid #1e2d4a;
     border-radius: 0.75rem;
     padding: 0.7rem 0.95rem;
-    color: #f8fafc;
-    font-size: 0.9rem;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    color: #ffffff;
+    font-size: 0.925rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
     outline: none;
   }
 
@@ -159,9 +145,8 @@
   }
 
   .input-field:focus {
-    border-color: #38bdf8;
-    background-color: #080f1c;
-    box-shadow: 0 0 0 3px rgba(0, 133, 202, 0.22);
+    border-color: #0085CA;
+    box-shadow: 0 0 0 3px rgba(0, 133, 202, 0.18);
   }
 
   .btn-primary {
@@ -169,29 +154,21 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    background: linear-gradient(135deg, #0085CA 0%, #0277b5 100%);
+    background-color: #0085CA;
     color: #ffffff;
     font-weight: 600;
     border-radius: 0.75rem;
     padding: 0.65rem 1.25rem;
-    border: 1px solid rgba(56, 189, 248, 0.4);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.18),
-      0 6px 20px -4px rgba(0, 133, 202, 0.5);
-    transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    box-shadow: 0 4px 16px -4px rgba(0, 133, 202, 0.45);
+    transition: all 0.2s ease;
     cursor: pointer;
   }
 
   .btn-primary:hover:not(:disabled) {
-    background: linear-gradient(135deg, #0095e2 0%, #0085CA 100%);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.25),
-      0 10px 26px -4px rgba(0, 133, 202, 0.65);
+    background-color: #0099e6;
+    box-shadow: 0 6px 22px -4px rgba(0, 133, 202, 0.6);
     transform: translateY(-1px);
-  }
-
-  .btn-primary:active:not(:disabled) {
-    transform: translateY(0);
   }
 
   .btn-primary:disabled {
@@ -205,21 +182,19 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    background-color: rgba(16, 26, 46, 0.85);
-    color: #e2e8f0;
+    background-color: #131e33;
+    color: #ffffff;
     font-weight: 500;
     border-radius: 0.75rem;
     padding: 0.65rem 1.25rem;
-    border: 1px solid #223556;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    border: 1px solid #243658;
     transition: all 0.2s ease;
     cursor: pointer;
   }
 
   .btn-secondary:hover:not(:disabled) {
-    background-color: #16243f;
+    background-color: #1a2844;
     border-color: #365282;
-    color: #ffffff;
   }
 
   .btn-secondary:disabled {

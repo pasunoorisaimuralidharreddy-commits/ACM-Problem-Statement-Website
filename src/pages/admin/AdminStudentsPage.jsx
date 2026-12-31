@@ -196,7 +196,7 @@ export default function AdminStudentsPage() {
           <span className="text-xs font-bold uppercase tracking-wider text-[#38bdf8]">
             ACM KARE Selection Management
           </span>
-          <h1 className="font-display text-3xl font-bold text-white mt-1">Student List &amp; Selections</h1>
+          <h1 className="text-3xl font-extrabold text-white mt-1">Student List &amp; Selections</h1>
           <p className="text-sm text-slate-400 mt-1">
             Live Firestore view of student selections, with admin change and reset controls.
           </p>
@@ -224,25 +224,25 @@ export default function AdminStudentsPage() {
         <div className="card-surface rounded-2xl p-4 flex items-center justify-between">
           <div>
             <p className="text-xs text-slate-400">Total Registered Students</p>
-            <p className="font-mono tabular-nums text-2xl font-bold text-white mt-0.5">{studentRows.length}</p>
+            <p className="text-2xl font-extrabold text-white mt-0.5">{studentRows.length}</p>
           </div>
-          <div className="w-9 h-9 rounded-xl bg-[#050912] border border-[#1b2a47] flex items-center justify-center">
+          <div className="w-9 h-9 rounded-xl bg-[#080e1a] border border-[#1e2d4a] flex items-center justify-center">
             <Users className="w-4 h-4 text-[#38bdf8]" />
           </div>
         </div>
-        <div className="card-surface rounded-2xl p-4 border border-[#1b2a47] flex items-center justify-between">
+        <div className="card-surface rounded-2xl p-4 border border-zinc-800 flex items-center justify-between">
           <div>
-            <p className="text-xs text-slate-400">Selected a Problem</p>
-            <p className="font-mono tabular-nums text-2xl font-bold text-emerald-400 mt-0.5">{selectedCountTotal}</p>
+            <p className="text-xs text-zinc-400">Selected a Problem</p>
+            <p className="text-2xl font-extrabold text-emerald-400 mt-0.5">{selectedCountTotal}</p>
           </div>
           <div className="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center">
             <CheckCircle2 className="w-4 h-4 text-emerald-400" />
           </div>
         </div>
-        <div className="card-surface rounded-2xl p-4 border border-[#1b2a47] flex items-center justify-between">
+        <div className="card-surface rounded-2xl p-4 border border-zinc-800 flex items-center justify-between">
           <div>
-            <p className="text-xs text-slate-400">Not Selected</p>
-            <p className="font-mono tabular-nums text-2xl font-bold text-amber-400 mt-0.5">{notSelectedCountTotal}</p>
+            <p className="text-xs text-zinc-400">Not Selected</p>
+            <p className="text-2xl font-extrabold text-amber-400 mt-0.5">{notSelectedCountTotal}</p>
           </div>
           <div className="w-9 h-9 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center">
             <Clock className="w-4 h-4 text-amber-400" />
@@ -281,11 +281,11 @@ export default function AdminStudentsPage() {
       </div>
 
       {/* Student Selection Table */}
-      <div className="card-surface rounded-2xl border border-[#1b2a47] overflow-hidden">
+      <div className="card-surface rounded-2xl border border-zinc-800 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-[#1b2a47] bg-[#050912] text-[11px] uppercase tracking-wider text-slate-400">
+              <tr className="border-b border-zinc-800 bg-[#0d0d11] text-[11px] uppercase tracking-wider text-zinc-400">
                 <th className="py-3.5 px-4">Student Name</th>
                 <th className="py-3.5 px-4">College Email</th>
                 <th className="py-3.5 px-4">Selected Problem Statement</th>
@@ -294,7 +294,7 @@ export default function AdminStudentsPage() {
                 <th className="py-3.5 px-4 text-right">Admin Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#1b2a47]/60 text-sm">
+            <tbody className="divide-y divide-zinc-800/70 text-sm">
               {filtered.map((student) => (
                 <tr key={student.uid} className="hover:bg-white/[0.02]">
                   <td className="py-3.5 px-4 font-semibold text-white whitespace-nowrap">
@@ -357,20 +357,20 @@ export default function AdminStudentsPage() {
 
       {/* ADMIN AUDIT LOG */}
       <div className="space-y-3">
-        <h2 className="font-display text-lg font-bold text-white flex items-center gap-2">
-          <History className="w-5 h-5 text-[#38bdf8]" />
+        <h2 className="text-lg font-bold text-white flex items-center gap-2">
+          <History className="w-5 h-5 text-red-500" />
           Admin Selection Audit Log
         </h2>
-        <div className="card-surface rounded-2xl border border-[#1b2a47] overflow-hidden">
+        <div className="card-surface rounded-2xl border border-zinc-800 overflow-hidden">
           {auditLogs.length === 0 ? (
-            <p className="p-6 text-xs text-slate-500 text-center">
+            <p className="p-6 text-xs text-zinc-500 text-center">
               No selection changes or resets have been performed yet. Every admin change or reset is logged here permanently.
             </p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-[#1b2a47] bg-[#050912] text-[11px] uppercase tracking-wider text-slate-400">
+                  <tr className="border-b border-zinc-800 bg-[#0d0d11] text-[11px] uppercase tracking-wider text-zinc-400">
                     <th className="py-3 px-4">Action</th>
                     <th className="py-3 px-4">Student Email</th>
                     <th className="py-3 px-4">Previous Problem</th>

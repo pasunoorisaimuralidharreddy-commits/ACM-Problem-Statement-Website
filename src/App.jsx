@@ -32,7 +32,7 @@ function PublicStudentShell({ children }) {
 
 export default function App() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#04070e] text-slate-100">
+    <div className="min-h-screen flex flex-col bg-[#060b14] text-white">
       <PreviewBanner />
 
       <Routes>
