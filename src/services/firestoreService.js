@@ -160,8 +160,6 @@ export function subscribeMyUserDoc(uid, onData, onError) {
   )
 }
 
-/**
- * Fetch or create `users/{uid}` when a user signs in via Firebase Auth.
 const pendingUserSyncs = new Map()
 
 /**
