@@ -1,4 +1,5 @@
 import React from 'react'
+import { createPortal } from 'react-dom'
 import { AlertTriangle, CheckCircle2, X } from 'lucide-react'
 import { InlineSpinner } from './LoadingScreen'
 
@@ -10,9 +11,9 @@ export default function SelectionConfirmModal({
 }) {
   if (!problem) return null
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-[95] flex items-center justify-center p-4 bg-black/35 backdrop-blur-[2px] animate-fade-in"
+      className="fixed inset-0 z-[110] flex items-center justify-center p-4 bg-black/45 backdrop-blur-[2px] animate-fade-in"
       onClick={() => !isProcessing && onCancel()}
     >
       <div
@@ -82,6 +83,7 @@ export default function SelectionConfirmModal({
           </button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   )
 }

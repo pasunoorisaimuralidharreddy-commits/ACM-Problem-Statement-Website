@@ -2,13 +2,13 @@ import React, { useState } from 'react'
 
 /**
  * Official ACM KARE Student Chapter Logo Component.
- * Preserves `/acm-kare-logo.png` with clean reference typography (`HackPortal v.01`).
+ * Preserves `/acm-kare-logo.png` with clean reference typography (`HackPortal`).
  */
 export default function BrandLogo({
   size = 'md',
   showWordmark = true,
   subtitle = 'ACM KARE',
-  version = 'v.01',
+  version = '',
 }) {
   const [imgMissing, setImgMissing] = useState(false)
 

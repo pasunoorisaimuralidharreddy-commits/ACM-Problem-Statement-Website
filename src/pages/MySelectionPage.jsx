@@ -1,6 +1,6 @@
 import React from 'react'
 import { Navigate } from 'react-router-dom'
-import { CheckCircle2, Calendar, Lock, ShieldCheck, Layers } from 'lucide-react'
+import { CheckCircle2, Calendar, Lock, ShieldCheck } from 'lucide-react'
 import { useDemo } from '../context/DemoContext'
 import StatusBadge from '../components/StatusBadge'
 import KpiSummaryBar from '../components/KpiSummaryBar'
@@ -26,11 +26,6 @@ export default function MySelectionPage() {
             icon: ShieldCheck,
           },
           {
-            label: 'Track Capacity',
-            value: `${mySelectedProblem.selectionCount} / ${mySelectedProblem.maxCapacity}`,
-            icon: Layers,
-          },
-          {
             label: 'Challenge Status',
             value: 'Active',
             icon: CheckCircle2,
@@ -42,7 +37,7 @@ export default function MySelectionPage() {
       <div className="rounded-[20px] p-4 sm:p-5 bg-[#E6FAF5] border border-[#00B087]/40 flex items-start gap-3">
         <Lock className="w-5 h-5 text-[#008767] shrink-0 mt-0.5" />
         <p className="text-sm text-[#00664E] font-medium leading-relaxed">
-          Your problem statement has been successfully selected. Your selection is locked. Contact the administrator if you need to change it.
+          Your problem statement has been successfully selected. Your selection is locked.
         </p>
       </div>
 

@@ -3,10 +3,8 @@ import { Navigate, useNavigate } from 'react-router-dom'
 import { AlertTriangle, FileCode2 } from 'lucide-react'
 import { useDemo } from '../context/DemoContext'
 import ProblemCard from '../components/ProblemCard'
+import ProblemDetailModal from '../components/ProblemDetailModal'
 import SelectionConfirmModal from '../components/SelectionConfirmModal'
-import Pagination from '../components/Pagination'
-
-const PAGE_SIZE = 9
 
 export default function ProblemsPage() {
   const {
@@ -18,8 +16,8 @@ export default function ProblemsPage() {
   } = useDemo()
   const navigate = useNavigate()
 
+  const [detailProblemId, setDetailProblemId] = useState(null)
   const [confirmProblemId, setConfirmProblemId] = useState(null)
-  const [page, setPage] = useState(1)
 
   const publishedProblems = useMemo(
     () => problemStatements.filter((p) => p.isPublished === true),
@@ -31,11 +29,12 @@ export default function ProblemsPage() {
     return <Navigate to="/my-selection" replace />
   }
 
-  const paginatedProblems = publishedProblems.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)
+  const detailProblem = publishedProblems.find((p) => p.id === detailProblemId) || null
   const confirmProblem = publishedProblems.find((p) => p.id === confirmProblemId) || null
 
   const handleRequestSelect = (problem) => {
     if (mySelection || problem.status === 'Closed' || problem.availableSlots === 0) return
+    setDetailProblemId(null)
     setConfirmProblemId(problem.id)
   }
 
@@ -78,29 +77,29 @@ export default function ProblemsPage() {
             <h3 className="text-lg font-semibold text-black">No Problem Statements Available</h3>
           </div>
         ) : (
-          <>
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
-              {paginatedProblems.map((problem) => (
-                <ProblemCard
-                  key={problem.id}
-                  problem={problem}
-                  isSelectedByMe={false}
-                  hasAnySelection={false}
-                  onSelectClick={handleRequestSelect}
-                />
-              ))}
-            </div>
-
-            <Pagination
-              currentPage={page}
-              totalItems={publishedProblems.length}
-              pageSize={PAGE_SIZE}
-              onPageChange={setPage}
-              itemLabel="problem statements"
-            />
-          </>
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+            {publishedProblems.map((problem) => (
+              <ProblemCard
+                key={problem.id}
+                problem={problem}
+                isSelectedByMe={false}
+                hasAnySelection={false}
+                onDetailsClick={(p) => setDetailProblemId(p.id)}
+                onSelectClick={handleRequestSelect}
+              />
+            ))}
+          </div>
         )}
       </div>
+
+      {/* Full Problem Statement Details Popup */}
+      <ProblemDetailModal
+        problem={detailProblem}
+        isSelectedByMe={false}
+        hasAnySelection={false}
+        onClose={() => setDetailProblemId(null)}
+        onSelectClick={handleRequestSelect}
+      />
 
       {/* Confirmation Popup */}
       <SelectionConfirmModal

@@ -95,7 +95,7 @@ export default function AdminLayout() {
       <aside className="hidden lg:flex lg:flex-col w-[272px] xl:w-[292px] shrink-0 bg-white shadow-saas sticky top-0 h-screen z-30">
         <div className="px-7 pt-8 pb-6">
           <Link to="/admin">
-            <BrandLogo size="sm" subtitle="ADMIN PORTAL" version="v.01" />
+            <BrandLogo size="sm" subtitle="ADMIN PORTAL" />
           </Link>
         </div>
 
@@ -159,7 +159,7 @@ export default function AdminLayout() {
       <div className="flex-1 flex flex-col min-w-0">
         {/* Mobile Top Bar */}
         <div className="lg:hidden sticky top-0 z-40 h-16 px-4 bg-white/95 backdrop-blur-md border-b border-[#EEEEEE] flex items-center justify-between shadow-xs">
-          <BrandLogo size="sm" subtitle="ADMIN PORTAL" version="v.01" />
+          <BrandLogo size="sm" subtitle="ADMIN PORTAL" />
           <button
             type="button"
             onClick={() => setSidebarOpen((prev) => !prev)}
@@ -194,10 +194,10 @@ export default function AdminLayout() {
         )}
 
         <main className="flex-1 px-4 sm:px-8 lg:px-10 py-7 sm:py-9 max-w-[1340px] w-full mx-auto space-y-7">
-          {/* Reference Top Greeting Row ("Hello Evano 👋," + Search) */}
+          {/* Reference Top Greeting Row ("Hello Evano," + Search) */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <h1 className="text-xl sm:text-2xl font-medium text-black">
-              Hello {firstName} <span aria-hidden="true">👋</span>,
+              Hello {firstName},
             </h1>
 
             <div className="relative w-full sm:w-[240px]">

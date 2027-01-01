@@ -7,18 +7,7 @@ import {
   Search,
   ChevronDown,
   ArrowRight,
-  Lock,
-  Unlock,
 } from 'lucide-react'
-import {
-  ResponsiveContainer,
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  Tooltip,
-  CartesianGrid,
-} from 'recharts'
 import { useDemo } from '../../context/DemoContext'
 import KpiSummaryBar from '../../components/KpiSummaryBar'
 import StatusBadge from '../../components/StatusBadge'
@@ -60,15 +49,6 @@ export default function AdminOverviewPage() {
 
   const paginatedProblems = filteredProblems.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)
 
-  const chartData = useMemo(() => {
-    return problemStatements.slice(0, 8).map((p, idx) => ({
-      name: p.title?.length > 14 ? `${p.title.slice(0, 14)}…` : p.title || `Track ${idx + 1}`,
-      fullTitle: p.title,
-      Selected: p.selectionCount || 0,
-      Available: p.availableSlots || 0,
-    }))
-  }, [problemStatements])
-
   return (
     <div className="space-y-7 animate-fade-in">
       {/* Unified 3-Metric Top KPI Bar */}
@@ -94,116 +74,6 @@ export default function AdminOverviewPage() {
           },
         ]}
       />
-
-      {/* Analytics + Quick Capacity Snapshot */}
-      {chartData.length > 0 && (
-        <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
-          <div className="xl:col-span-2 bg-white rounded-[30px] shadow-saas p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
-              <div>
-                <h2 className="text-lg sm:text-[20px] font-semibold text-black">
-                  Slot Utilization Overview
-                </h2>
-                <p className="text-xs sm:text-sm text-[#16C098] mt-0.5">
-                  Selected vs remaining slots across top tracks
-                </p>
-              </div>
-              <Link
-                to="/admin/monitoring"
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#5932EA] hover:underline"
-              >
-                Full Monitoring
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
-
-            <div className="h-[230px] w-full">
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={chartData} barGap={6}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#F0F2F8" vertical={false} />
-                  <XAxis
-                    dataKey="name"
-                    tick={{ fill: '#9197B3', fontSize: 11 }}
-                    axisLine={false}
-                    tickLine={false}
-                  />
-                  <YAxis
-                    allowDecimals={false}
-                    tick={{ fill: '#9197B3', fontSize: 11 }}
-                    axisLine={false}
-                    tickLine={false}
-                  />
-                  <Tooltip
-                    cursor={{ fill: '#F9FBFF' }}
-                    contentStyle={{
-                      backgroundColor: '#FFFFFF',
-                      border: '1px solid #EEEEEE',
-                      borderRadius: '14px',
-                      boxShadow: '0px 10px 30px rgba(226, 236, 249, 0.7)',
-                      fontSize: '12px',
-                    }}
-                  />
-                  <Bar dataKey="Selected" fill="#5932EA" radius={[6, 6, 0, 0]} maxBarSize={28} />
-                  <Bar dataKey="Available" fill="#D3FFE7" radius={[6, 6, 0, 0]} maxBarSize={28} />
-                </BarChart>
-              </ResponsiveContainer>
-            </div>
-          </div>
-
-          {/* Capacity Status Card */}
-          <div className="bg-white rounded-[30px] shadow-saas p-6 sm:p-8 flex flex-col justify-between gap-5">
-            <div>
-              <h2 className="text-lg sm:text-[20px] font-semibold text-black">
-                Capacity Health
-              </h2>
-              <p className="text-xs sm:text-sm text-[#16C098] mt-0.5">
-                Live hackathon slot summary
-              </p>
-
-              <div className="mt-6 space-y-4">
-                <div className="rounded-2xl bg-[#F9FBFF] p-4 flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full kpi-icon-circle flex items-center justify-center">
-                      <Unlock className="w-4 h-4 text-[#00AC4F]" />
-                    </div>
-                    <div>
-                      <p className="text-xs text-[#ACACAC]">Available Problems</p>
-                      <p className="text-lg font-semibold text-[#333333]">{stats.availableProblems}</p>
-                    </div>
-                  </div>
-                  <StatusBadge status="Available" label="Open" />
-                </div>
-
-                <div className="rounded-2xl bg-[#F9FBFF] p-4 flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-[#FFC5C5]/50 flex items-center justify-center">
-                      <Lock className="w-4 h-4 text-[#DF0404]" />
-                    </div>
-                    <div>
-                      <p className="text-xs text-[#ACACAC]">Closed Problems</p>
-                      <p className="text-lg font-semibold text-[#333333]">{stats.closedProblems}</p>
-                    </div>
-                  </div>
-                  <StatusBadge status="Closed" label="Full" />
-                </div>
-              </div>
-            </div>
-
-            <div className="pt-4 border-t border-[#EEEEEE] flex items-center justify-between gap-3">
-              <div>
-                <p className="text-xs text-[#ACACAC]">Total Open Seats</p>
-                <p className="text-xl font-semibold text-[#5932EA]">
-                  {stats.availableSlots} <span className="text-xs font-normal text-[#9197B3]">/ {stats.totalCapacity}</span>
-                </p>
-              </div>
-              <Link to="/admin/problems" className="btn-primary text-xs py-2.5 px-4">
-                Manage Tracks
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* Main White Table Card matching Reference */}
       <div className="bg-white rounded-[30px] shadow-saas p-6 sm:p-8 space-y-6">
